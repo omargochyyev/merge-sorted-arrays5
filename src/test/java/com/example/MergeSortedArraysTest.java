@@ -1,10 +1,11 @@
-﻿package com.example;
+package com.example;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MergeSortedArraysTest {
 
+    //Tests the normal case where both input arr are non empty
     @Test
     public void testBasicMerge() {
         int[] a = {0, 4, 6, 9};
@@ -13,6 +14,7 @@ public class MergeSortedArraysTest {
         assertArrayEquals(expected, MergeSortedArrays.merge(a, b));
     }
 
+    //test case where first arr is empty
     @Test
     public void testFirstArrayEmpty() {
         int[] a = {};
@@ -20,7 +22,7 @@ public class MergeSortedArraysTest {
         int[] expected = {1, 3, 5, 7};
         assertArrayEquals(expected, MergeSortedArrays.merge(a, b));
     }
-
+    //where second arr is empty
     @Test
     public void testSecondArrayEmpty() {
         int[] a = {2, 4, 6, 8};
@@ -29,6 +31,7 @@ public class MergeSortedArraysTest {
         assertArrayEquals(expected, MergeSortedArrays.merge(a, b));
     }
 
+    //test the edge case where both arr are empty
     @Test
     public void testBothArraysEmpty() {
         int[] a = {};
@@ -37,6 +40,7 @@ public class MergeSortedArraysTest {
         assertArrayEquals(expected, MergeSortedArrays.merge(a, b));
     }
 
+    //tests that the method throws exception when one input arr is null
     @Test
     public void testNullArrays() {
         assertThrows(IllegalArgumentException.class, () -> MergeSortedArrays.merge(null, new int[]{1, 2}));
